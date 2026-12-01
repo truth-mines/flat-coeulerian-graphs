@@ -1,0 +1,10 @@
+module
+
+public import FlatCoEulerianGraphs.ChallengeDefs
+public import FlatCoEulerianGraphs.Defs
+public import FlatCoEulerianGraphs.LocalModels
+public import FlatCoEulerianGraphs.Structure
+public import FlatCoEulerianGraphs.BipartiteBlocks
+public import FlatCoEulerianGraphs.RankBounds
+public import FlatCoEulerianGraphs.DegreeEight
+public import FlatCoEulerianGraphs.MainTheorems

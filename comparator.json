@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FlatCoEulerianGraphs.isFlatCoEulerian_iff_transport_const",
+    "FlatCoEulerianGraphs.IsFlatCoEulerian.cubical_covering_dvd_pow",
+    "FlatCoEulerianGraphs.IsFlatCoEulerian.rank_ge_deg_add_localBlockCount_sub_two",
+    "FlatCoEulerianGraphs.all_distTwo_touch_block_even_order",
+    "FlatCoEulerianGraphs.two_block_flat_coeulerian_even_order",
+    "FlatCoEulerianGraphs.odd_order_flat_coeulerian_rank_and_order_bound",
+    "FlatCoEulerianGraphs.odd_order_triangle_free_flat_coeulerian_bound",
+    "FlatCoEulerianGraphs.no_odd_order_flat_coeulerian_lt_twenty_nine",
+    "FlatCoEulerianGraphs.completeGraph_even_flat_coeulerian_witness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

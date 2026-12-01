@@ -1,0 +1,28 @@
+{
+  "title": "Flat Co-Eulerian Graphs over F2: Structural Bounds and Odd-Order Non-Existence Below Order 29 (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization of structural theorems and odd-order non-existence bounds for flat co-Eulerian finite simple graphs over F2, targeting Conjecture 4.7 of Shahn Majid (arXiv:2611.39915v1, Section 4). Establishes the equivalence with path-independent parallel transport, Majid's cubical covering theorem (Proposition 4.5), odd-square bipartite block structure and block parity, the unified all-touching block and universal two-block even-order theorems, the F2-rank lower bound r + localBlockCount(x) - 2 <= rank(A), general odd-order bounds (8 <= r, 4 | r, 2r + 5 <= n), locally triangle-free bounds (4r - 3 <= n and 29 <= n), and complete non-existence of connected odd-order flat co-Eulerian graphs on 3 <= n < 29 vertices (advancing Majid's verified threshold from n < 17 to n < 29) by purely structural proofs using only standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "flat co-Eulerian graphs",
+    "quantum Riemannian geometry",
+    "finite field F2",
+    "adjacency matrix rank",
+    "graph theory",
+    "parallel transport"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.39915",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

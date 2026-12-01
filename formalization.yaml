@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Flat Co-Eulerian Graphs over F2: Structural Bounds and Odd-Order Non-Existence Below Order 29
+  description: >-
+    Lean 4.35.0 formalization of structural theorems and odd-order non-existence bounds for flat
+    co-Eulerian finite simple graphs over F2, targeting Conjecture 4.7 of Shahn Majid
+    (arXiv:2611.39915v1, Section 4). The nine compared theorems in Challenge.lean establish:
+    (1) equivalence between the combinatorial flatness test IsFlatCoEulerian and path-independence
+    of two-step parallel transport matrices P_{v, b} * P_{x, v}; (2) Majid's cubical covering
+    theorem (Proposition 4.5), showing that codegree <= 2 forces |V| | 2^r; (3) the local-block
+    F2-rank lower bound r + localBlockCount(x) - 2 <= finrank (colSpace G); (4)-(5) the unified
+    all-touching block theorem and Universal Two-Block Even-Order Theorem; (6) general odd-order
+    bounds (8 <= r, 4 | r, 4 <= localBlockCount(x), r + 2 <= rank(A), and 2r + 5 <= |V|);
+    (7) locally triangle-free odd-order bounds (4r - 3 <= |V| and 29 <= |V|); (8) complete
+    non-existence of connected odd-order flat co-Eulerian graphs on 3 <= n < 29 vertices,
+    advancing Majid's verified threshold from n < 17 to n < 29 by purely structural arguments
+    without computer search; and (9) the even complete-graph witness K_{2m} (m >= 1). Full
+    Conjecture 4.7 for odd orders n >= 29 (starting at degree r = 8 and degree r = 12) remains
+    open.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.CO
+  - math.QA
+  msc2020:
+  - 05C50
+  - 05C75
+  - 05C45
+  - 58B32
+sources:
+- title: >-
+    Odd-square local blocks, universal two-block even-order theorem, F2-rank lower bounds, and
+    non-existence of connected odd-order flat co-Eulerian graphs below order 29
+  type: original-proof
+  relationship: other
+  note: >-
+    Purely structural proof establishing odd-square bipartite components between nonadjacent
+    neighbourhoods, the block parity theorem for odd-square incidence systems, canonical local
+    block partitions, the unified all-touching block and Universal Two-Block Even-Order Theorem,
+    the rank-nullity lower bound r + localBlockCount(x) - 2 <= rank(A) over F2 (yielding
+    2r + 5 <= n in general and 4r - 3 <= n when locally triangle-free), and elimination of all
+    degree-8 odd-order local block profiles below n = 29 via finite F2^5 orthonormal basis weight
+    bounds, bowtie triple-subset bounds, and disjoint-triangle obstructions. Prior-art check on
+    2026-12-01 across 8 venues (arXiv, OpenAlex, Palomar, LeftToSolve, GitHub
+    issues/repositories/code, upstream PRs/issues) returned arXiv:2611.39915v1, its companion
+    code repository https://github.com/shahnmajid/F2QRG, and unrelated hits, finding no prior
+    proof or Lean 4 formalization of odd-order non-existence for 17 <= n < 29 or the general
+    block-parity and F2-rank lower-bound theorems; global novelty beyond searched indexed sources
+    as of 2026-12-01 is not claimed.
+- title: Quantum Riemannian geometries on graphs over F2
+  authors:
+  - Shahn Majid
+  id: https://arxiv.org/abs/2611.39915v1
+  type: paper
+  location: >-
+    Section 4 (Theorem 4.1, Lemma 4.2, Proposition 4.4, Proposition 4.5, Conjecture 4.7)
+  relationship: background
+  note: >-
+    Defines co-Eulerian graphs and flat quantum Levi-Civita connections over F2, reduces odd-order
+    flatness outside cycles C_n to flat co-Eulerian graphs via parallel transport (Theorem 4.1 and
+    Lemma 4.2), proves regularity, divisibility, and cubical covering constraints (Propositions
+    4.4 and 4.5), verifies odd-order non-existence for n < 17, and states Conjecture 4.7.
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/4cd1cee87300210447a9ee6b5227d7cf5a39eaa7/TruthMines/FlatCoEulerianGraphs
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (landed at commit
+    4cd1cee87300210447a9ee6b5227d7cf5a39eaa7, following audit refinement commit
+    26931f2e0104de5b5cfadc4cbd16a8508a707fe3) from which this standalone Lean 4.35.0 module-system
+    package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all nine compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Advances the odd-order
+    flat co-Eulerian non-existence bound for Majid Conjecture 4.7 from n < 17 to n < 29 and
+    establishes general odd-square block, two-block even-order, and F2-rank lower-bound theorems.
+    Does not resolve Conjecture 4.7 for odd orders n >= 29 (the first admissible order under the
+    general rank bounds, at r = 12 via 2r + 5 = 29 and locally triangle-free r = 8 via
+    4r - 3 = 29).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, automated independent audit, and port
+      to standalone Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development, Lean 4 formalization, and automated audit were carried out under
+    supervision of tomato414941, with audit refinements landed in upstream commit
+    26931f2e0104de5b5cfadc4cbd16a8508a707fe3 (repository head
+    4cd1cee87300210447a9ee6b5227d7cf5a39eaa7), then extracted and ported to standalone Lean 4.35.0
+    module syntax for Palomar Comparator verification.
+fidelity:
+  divergences: >-
+    Formalizes the graph-theoretic formulation of Majid's flat co-Eulerian condition over F2
+    (Lemma 4.2 of arXiv:2611.39915v1) directly on finite simple graphs without formalizing the
+    differential calculus Omega_min or bimodule connection machinery of Theorem 4.1. In
+    Challenge.lean, IsFlatCoEulerian is defined via the F2-valued flatness functional
+    flatTripleTest, and isFlatCoEulerian_iff_transport_const proves its exact equivalence with
+    path-independence of two-step parallel transport matrices P_{v, b} * P_{x, v}. Because every
+    connected simple graph on 3 vertices fails to be co-Eulerian, the odd-order non-existence
+    theorem is stated uniformly for all odd |V| >= 3 rather than |V| > 3.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated proof and statement-alignment audit against arXiv:2611.39915v1
+  - Standalone packaging, axiom, and Palomar Comparator verification
+  notes: >-
+    No independent human peer review has been performed yet; tomato414941 supervised the workflow
+    as responsible author and maintainer. Automated auditing verified definitions, theorem
+    statements, and proof integrity against arXiv:2611.39915v1. All nine compared theorems are
+    checked by Lean 4.35.0 and verified by Palomar Comparator.
+alignment:
+  namespace: FlatCoEulerianGraphs
+  statements:
+  - source: Majid Lemma 4.2 (arXiv:2611.39915v1), path-independent parallel transport characterization
+    lean: FlatCoEulerianGraphs.isFlatCoEulerian_iff_transport_const
+    module: Challenge
+    status: proved
+    note: >-
+      IsFlatCoEulerian G holds iff G is co-Eulerian and P_{v, b} * P_{x, v} = P_{w, b} * P_{x, w}
+      for all v, w in commonNeighbors G x b.
+  - source: Majid Proposition 4.5 (arXiv:2611.39915v1), cubical covering order divisibility
+    lean: FlatCoEulerianGraphs.IsFlatCoEulerian.cubical_covering_dvd_pow
+    module: Challenge
+    status: proved
+    note: >-
+      If a connected r-regular flat co-Eulerian graph (1 <= r) has all distinct-vertex codegrees
+      at most 2, then |V| divides 2^r.
+  - source: Local-block F2-rank lower bound
+    lean: FlatCoEulerianGraphs.IsFlatCoEulerian.rank_ge_deg_add_localBlockCount_sub_two
+    module: Challenge
+    status: proved
+    note: >-
+      In any connected Eulerian r-regular flat co-Eulerian graph with 1 <= r,
+      r + localBlockCount G x - 2 <= finrank (colSpace G) over ZMod 2.
+  - source: Unified All-Touching Block Theorem
+    lean: FlatCoEulerianGraphs.all_distTwo_touch_block_even_order
+    module: Challenge
+    status: proved
+    note: >-
+      If every distance-two vertex from x in a connected Eulerian flat co-Eulerian graph touches a
+      single canonical local block P of x, then every non-neighbour z != x lies at distance two,
+      |distTwo G x| is odd, and |V| is even.
+  - source: Universal Two-Block Even-Order Theorem
+    lean: FlatCoEulerianGraphs.two_block_flat_coeulerian_even_order
+    module: Challenge
+    status: proved
+    note: >-
+      If a vertex x in a connected Eulerian flat co-Eulerian graph has exactly two canonical local
+      blocks, then |V| is even.
+  - source: General odd-order structural, F2-rank, and vertex-order bounds (extending Prop. 4.4)
+    lean: FlatCoEulerianGraphs.odd_order_flat_coeulerian_rank_and_order_bound
+    module: Challenge
+    status: proved
+    note: >-
+      Every connected odd-order r-regular flat co-Eulerian graph on |V| >= 3 vertices satisfies
+      8 <= r, 4 | r, 4 <= localBlockCount G x, r + 2 <= finrank (colSpace G), and 2r + 5 <= |V|.
+  - source: Locally triangle-free odd-order vertex-order bound
+    lean: FlatCoEulerianGraphs.odd_order_triangle_free_flat_coeulerian_bound
+    module: Challenge
+    status: proved
+    note: >-
+      If a connected odd-order r-regular flat co-Eulerian graph (|V| >= 3) has an independent
+      neighbourhood at some vertex x, then 4r - 3 <= |V| and 29 <= |V|.
+  - source: Partial resolution of Majid Conjecture 4.7 (arXiv:2611.39915v1) up to n < 29
+    lean: FlatCoEulerianGraphs.no_odd_order_flat_coeulerian_lt_twenty_nine
+    module: Challenge
+    status: proved
+    note: >-
+      Every connected odd-order flat co-Eulerian graph on at least 3 vertices has at least 29
+      vertices, advancing the verified threshold from n < 17 to n < 29 without computer search.
+  - source: Non-vacuity witness (even complete graphs K_{2m})
+    lean: FlatCoEulerianGraphs.completeGraph_even_flat_coeulerian_witness
+    module: Challenge
+    status: proved
+    note: >-
+      For every m >= 1, the complete graph K_{2m} on Fin (2 * m) is connected and flat
+      co-Eulerian.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
